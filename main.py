@@ -18,9 +18,13 @@ ENTRY = (
 
 
 def main():
+    # Self-check the gate before writing: 1-280 chars, non-blank.
+    assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars"
+    assert ENTRY.strip(), "entry must not be blank"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
